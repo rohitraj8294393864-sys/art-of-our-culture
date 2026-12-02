@@ -1,44 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Art of India and Its Sanskrit</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-amber-50 text-slate-800 font-sans">
-
-    <!-- Header / Navbar -->
-    <header class="bg-amber-900 text-amber-100 py-6 px-8 shadow-md">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
-            <h1 class="text-2xl font-bold tracking-wide">✨ The Art of India & Its Sanskrit</h1>
-            <p class="text-sm italic mt-2 md:mt-0">"Giving new life to discarded divinity through sustainable art."</p>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="max-w-6xl mx-auto p-6 space-y-12">
-
-        <!-- Team Section -->
-        <section class="bg-white p-6 rounded-2xl shadow-sm border border-amber-200">
-            <h2 class="text-xl font-bold text-amber-900 mb-4 border-b pb-2">👥 Our Team (The Rise of Youth)</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 text-center">
-                <div class="bg-amber-100 py-3 rounded-lg font-semibold text-amber-900">Rahul</div>
-                <div class="bg-amber-100 py-3 rounded-lg font-semibold text-amber-900">Hariom</div>
-                <div class="bg-amber-100 py-3 rounded-lg font-semibold text-amber-900">Amitesh</div>
-                <div class="bg-amber-100 py-3 rounded-lg font-semibold text-amber-900">Golu</div>
-                <div class="bg-amber-100 py-3 rounded-lg font-semibold text-amber-900">Rohit</div>
-            </div>
-        </section>
-
-        <!-- Mission & Solution -->
-        <section class="bg-white p-6 rounded-2xl shadow-sm border border-amber-200">
-            <h2 class="text-xl font-bold text-amber-900 mb-3">🌱 Our Mission & Solution</h2>
-            <p class="text-sm text-slate-600 mb-3"><strong>The Problem:</strong> Old/broken photos and idols left under trees or in rivers cause pollution and disrespect.</p>
-            <p class="text-sm text-slate-600"><strong>The Solution:</strong> We collect and recycle them to craft stunning home decor and mosaic art.</p>
-        </section>
-
-        <!-- Pickup Request Form -->
+<!-- Pickup Request Form -->
         <section class="bg-white p-8 rounded-2xl shadow-sm border border-amber-200">
             <h2 class="text-xl font-bold text-amber-900 mb-4">📦 Request a Respectful Pickup</h2>
             <form onsubmit="sendToWhatsApp(event)" class="grid md:grid-cols-3 gap-4">
@@ -59,18 +19,17 @@
         function sendToWhatsApp(e) {
             e.preventDefault();
             
-            // यहाँ अपना WhatsApp नंबर लिखें (देश के कोड के साथ, जैसे भारत के लिए 91 और फिर आपका 10 अंकों का नंबर)
-            let myWhatsAppNumber = "919263548054"; // <--- अपना सही व्हाट्सएप नंबर यहाँ डालें
-
             let name = document.getElementById('name').value;
             let phone = document.getElementById('phone').value;
             let address = document.getElementById('address').value;
 
-            let message = `Hello, I want to request a pickup!%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${address}`;
+            // आपका सही व्हाट्सएप नंबर
+            let myNumber = "919263548054";
+
+            let message = "Hello, I want to request a pickup! Name: " + name + ", Phone: " + phone + ", Address: " + address;
             
-            let whatsappURL = `https://wa.me/${myWhatsAppNumber}?text=${message}`;
-            
-            window.open(whatsappURL, '_blank');
+            // सीधा लिंक जो बिना किसी रुकावट के WhatsApp खोलेगा
+            window.location.href = "https://wa.me/" + myNumber + "?text=" + encodeURIComponent(message);
         }
     </script>
 </body>
