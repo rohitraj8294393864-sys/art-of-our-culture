@@ -41,13 +41,12 @@
         <!-- Pickup Request Form -->
         <section class="bg-white p-8 rounded-2xl shadow-sm border border-amber-200">
             <h2 class="text-xl font-bold text-amber-900 mb-4">📦 Request a Respectful Pickup</h2>
-            <form onsubmit="handleFormSubmit(event)" class="grid md:grid-cols-3 gap-4">
+            <form onsubmit="sendToWhatsApp(event)" class="grid md:grid-cols-3 gap-4">
                 <input type="text" id="name" placeholder="Your Name" required class="p-3 border rounded-lg border-amber-300">
-                <input type="text" id="phone" placeholder="Phone / WhatsApp Number" required class="p-3 border rounded-lg border-amber-300">
+                <input type="text" id="phone" placeholder="User Phone Number" required class="p-3 border rounded-lg border-amber-300">
                 <input type="text" id="address" placeholder="Your City / Address" required class="p-3 border rounded-lg border-amber-300">
-                <button type="submit" class="md:col-span-3 bg-amber-800 text-white font-bold py-3 rounded-lg hover:bg-amber-900">Submit Pickup Request</button>
+                <button type="submit" class="md:col-span-3 bg-amber-800 text-white font-bold py-3 rounded-lg hover:bg-amber-900">Send Pickup Request via WhatsApp</button>
             </form>
-            <p id="success-msg" class="text-green-600 font-semibold text-center mt-4 hidden">✅ Request submitted successfully!</p>
         </section>
 
     </main>
@@ -57,10 +56,21 @@
     </footer>
 
     <script>
-        function handleFormSubmit(e) {
+        function sendToWhatsApp(e) {
             e.preventDefault();
-            document.getElementById('success-msg').classList.remove('hidden');
-            e.target.reset();
+            
+            // यहाँ अपना WhatsApp नंबर लिखें (देश के कोड के साथ, जैसे भारत के लिए 91 और फिर आपका 10 अंकों का नंबर)
+            let myWhatsAppNumber = "919263548054"; // <--- अपना सही व्हाट्सएप नंबर यहाँ डालें
+
+            let name = document.getElementById('name').value;
+            let phone = document.getElementById('phone').value;
+            let address = document.getElementById('address').value;
+
+            let message = `Hello, I want to request a pickup!%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${address}`;
+            
+            let whatsappURL = `https://wa.me/${myWhatsAppNumber}?text=${message}`;
+            
+            window.open(whatsappURL, '_blank');
         }
     </script>
 </body>
